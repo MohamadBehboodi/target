@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0D9488" />
+    <meta name="description" content="تارگت (Target) - موتور کراس‌پلتفرم و داینامیک تعریف، پایش روزانه و تحلیل شکاف اهداف شخصی" />
+    <link rel="icon" type="image/svg+xml" href="/icons/target-icon.svg" />
+    <title>تارگت | Target</title>
+    <script>
+      // Prevent flash of wrong theme/direction before React hydrates
+      (function () {
+        try {
+          var raw = localStorage.getItem('target-settings-v1');
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            var state = parsed && parsed.state ? parsed.state : null;
+            if (state) {
+              var lang = state.language === 'en' ? 'en' : 'fa';
+              document.documentElement.lang = lang;
+              document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+              var theme = state.theme || 'system';
+              var isDark =
+                theme === 'dark' ||
+                (theme === 'system' &&
+                  window.matchMedia &&
+                  window.matchMedia('(prefers-color-scheme: dark)').matches);
+              if (isDark) document.documentElement.classList.add('dark');
+            }
+          }
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-background text-foreground antialiased selection:bg-primary/20">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

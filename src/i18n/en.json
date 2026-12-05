@@ -1,0 +1,98 @@
+{
+  "app": {
+    "name": "Target",
+    "englishName": "Target",
+    "tagline": "Personal KPI & Goal Gap Engine",
+    "phaseBadge": "Phase 1: Infrastructure Ready"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "dailyLog": "Daily Log",
+    "goals": "Goals & Metrics",
+    "settings": "Settings",
+    "quickLog": "Quick Log",
+    "collapseSidebar": "Collapse sidebar",
+    "expandSidebar": "Expand sidebar"
+  },
+  "theme": {
+    "label": "Appearance",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "language": {
+    "label": "Language & Direction",
+    "fa": "فارسی (RTL)",
+    "en": "English (LTR)"
+  },
+  "calendar": {
+    "label": "Calendar System",
+    "jalali": "Jalali (Solar Hijri)",
+    "gregorian": "Gregorian"
+  },
+  "dashboard": {
+    "title": "Goal Tracking Dashboard",
+    "subtitle": "Phase 1 infrastructure overview and readiness for the evaluation engine",
+    "infraReadyTitle": "Target Core Infrastructure Initialized",
+    "infraReadyDesc": "Offline-first IndexedDB storage, logical RTL/LTR layout with local Vazirmatn font, Zustand state management, and adaptive mobile/desktop navigation are active.",
+    "cards": {
+      "dbStatus": "Local Database",
+      "dbReady": "Connected & Ready",
+      "dbError": "Connection Error",
+      "direction": "Language & Layout",
+      "calendarMode": "Active Calendar",
+      "platform": "Runtime Platform",
+      "goalsCount": "Saved Goals",
+      "metricsCount": "Active Metrics",
+      "logsCount": "Daily Logs"
+    },
+    "roadmapTitle": "Implementation Roadmap",
+    "phases": {
+      "p1": "Phase 1: Scaffolding, RTL/LTR, Theme, Navigation & IndexedDB",
+      "p2": "Phase 2: Evaluation Engine, Jalali Calendar, Seed Template & Tests",
+      "p3": "Phase 3: Goal Management & 8-Type Dynamic Metric Builder",
+      "p4": "Phase 4: Schema-Driven Auto Daily Log Form (<45s UX)",
+      "p5": "Phase 5: Analytics Dashboard, Gap Analysis & Interactive Charts",
+      "p6": "Phase 6: JSON/CSV Backup, PWA & Capacitor / Tauri Packaging"
+    },
+    "statusDone": "Completed",
+    "statusNext": "Up Next",
+    "statusPlanned": "Planned"
+  },
+  "dailyLog": {
+    "title": "Smart Daily Log",
+    "subtitle": "Automatically generated form based on metrics active for the selected day",
+    "placeholderTitle": "Ready for Phase 4 (Auto-Generated Form)",
+    "placeholderDesc": "In Phase 4, this screen dynamically renders steppers (+/-), whitelist chips, composite checklists, and weekday-specific rules based on your metric definitions.",
+    "goToSettings": "Inspect Infrastructure Settings"
+  },
+  "goals": {
+    "title": "Goals & Metrics",
+    "subtitle": "Create unlimited personal domains with numeric, list, checklist, and formula rules",
+    "placeholderTitle": "Ready for Phase 3 (Dynamic Goal & Metric Builder)",
+    "placeholderDesc": "Target is 100% schema-driven with zero hardcoded metrics. In Phase 3 you will build custom goals or import the Healthy Lifestyle starter template in one click.",
+    "supportedTypes": "8 Native Metric Patterns in Data Model"
+  },
+  "metricDetail": {
+    "title": "Metric Drill-Down Analytics",
+    "subtitle": "Full log history, deviation chart, and out-of-list breakdown",
+    "placeholderDesc": "This view will connect to interactive charts and gap breakdowns in Phase 5."
+  },
+  "settings": {
+    "title": "Settings & Infrastructure",
+    "subtitle": "Configure language, calendar system, theme, and inspect offline database health",
+    "appearanceTitle": "Appearance & Localization",
+    "appearanceDesc": "Changes apply instantly and persist locally on your device.",
+    "persianDigitsLabel": "Persian Numerals",
+    "persianDigitsDesc": "Render numbers using Persian digits (e.g. ۷.۵ instead of 7.5)",
+    "dbTitle": "Local Database Health (IndexedDB / Dexie)",
+    "dbDesc": "All your personal KPI data stays offline on your device.",
+    "dbRefresh": "Recheck",
+    "dbName": "Database Name",
+    "dbVersion": "Schema Version",
+    "dbState": "Connection State",
+    "platformWeb": "Web / PWA",
+    "platformCapacitor": "Mobile (Capacitor)",
+    "platformTauri": "Desktop (Tauri)"
+  }
+}
