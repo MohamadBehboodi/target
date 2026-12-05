@@ -9,6 +9,7 @@ import {
   Layers,
   ShieldCheck,
   FolderKanban,
+  ClipboardCheck,
 } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, Badge, Button } from '@/shared/ui';
 import { useDatabaseHealth } from '@/core/storage/healthCheck';
@@ -42,8 +43,8 @@ export function DashboardPage() {
     { key: 'p1', status: 'done' as const },
     { key: 'p2', status: 'done' as const },
     { key: 'p3', status: 'done' as const },
-    { key: 'p4', status: 'next' as const },
-    { key: 'p5', status: 'planned' as const },
+    { key: 'p4', status: 'done' as const },
+    { key: 'p5', status: 'next' as const },
     { key: 'p6', status: 'planned' as const },
   ];
 
@@ -60,7 +61,7 @@ export function DashboardPage() {
         </Badge>
       </div>
 
-      {/* Phase 3 Banner */}
+      {/* Phase 4 Banner */}
       <Card className="border-primary/30 bg-gradient-to-br from-primary/10 via-card to-card">
         <CardContent className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
@@ -74,12 +75,20 @@ export function DashboardPage() {
               </p>
             </div>
           </div>
-          <Button asChild className="shrink-0">
-            <Link to="/goals">
-              <FolderKanban className="h-4 w-4" />
-              <span>{t('nav.goals')}</span>
-            </Link>
-          </Button>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <Button asChild>
+              <Link to="/log">
+                <ClipboardCheck className="h-4 w-4" />
+                <span>{t('nav.dailyLog')}</span>
+              </Link>
+            </Button>
+            <Button variant="outline" asChild>
+              <Link to="/goals">
+                <FolderKanban className="h-4 w-4" />
+                <span>{t('nav.goals')}</span>
+              </Link>
+            </Button>
+          </div>
         </CardContent>
       </Card>
 
@@ -150,8 +159,8 @@ export function DashboardPage() {
             <p className="mt-1.5 text-xs text-muted-foreground tabular-nums">
               {t('dashboard.cards.goalsCount')}:{' '}
               {formatNumber(health.counts.goals, { usePersianDigits: persianDigits })} |{' '}
-              {t('dashboard.cards.metricsCount')}:{' '}
-              {formatNumber(health.counts.metrics, { usePersianDigits: persianDigits })}
+              {t('dashboard.cards.logsCount')}:{' '}
+              {formatNumber(health.counts.logs, { usePersianDigits: persianDigits })}
             </p>
           </CardContent>
         </Card>

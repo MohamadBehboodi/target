@@ -3,7 +3,7 @@
     "name": "Target",
     "englishName": "Target",
     "tagline": "Personal KPI & Goal Gap Engine",
-    "phaseBadge": "Phase 3: Goal & Metric Builder Ready"
+    "phaseBadge": "Phase 4: Auto Daily Log Form Ready"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -33,8 +33,8 @@
   "dashboard": {
     "title": "Goal Tracking Dashboard",
     "subtitle": "Infrastructure, Jalali calendar, and pure evaluation engine status",
-    "infraReadyTitle": "Dynamic Goal Manager & 8-Type Metric Builder Active",
-    "infraReadyDesc": "Create unlimited personal goals, import the Healthy Lifestyle template in one click, build all 8 metric rule types with live preview, and share schemas as JSON templates.",
+    "infraReadyTitle": "Schema-Driven Smart Daily Log (<45s UX) Active",
+    "infraReadyDesc": "Switch between today and past dates with the Jalali/Gregorian date strip and log entries effortlessly with +/- steppers, whitelist chips, checklists, and live compliance feedback.",
     "cards": {
       "dbStatus": "Local Database",
       "dbReady": "Connected & Ready",
@@ -61,10 +61,48 @@
   },
   "dailyLog": {
     "title": "Smart Daily Log",
-    "subtitle": "Automatically generated form based on metrics active for the selected day",
-    "placeholderTitle": "Ready for Phase 4 (Auto-Generated Form)",
-    "placeholderDesc": "In Phase 4, this screen dynamically renders steppers (+/-), whitelist chips, composite checklists, and weekday-specific rules based on your metric definitions.",
-    "goToSettings": "Inspect Infrastructure Settings"
+    "subtitle": "Auto-generated form for active metrics on the selected date with instant offline save",
+    "today": "Today",
+    "pickDate": "Pick Date",
+    "prevWeek": "Previous Week",
+    "nextWeek": "Next Week",
+    "autoSaved": "Auto-saved offline",
+    "liveScoreTitle": "Live Goal Compliance Score",
+    "loggedProgress": "{{done}} / {{total}} logged",
+    "emptyNoGoalsTitle": "No goals to log yet",
+    "emptyNoGoalsDesc": "Load the Healthy Lifestyle template in one click or create your first custom goal in Goals & Metrics.",
+    "noMetricsForDay": "No active metrics are scheduled for this day.",
+    "otherDaysScheduled": "Metrics scheduled for other weekdays",
+    "status": {
+      "achieved": "Achieved",
+      "warning": "Near Target",
+      "missed": "Off Target",
+      "pending": "Pending"
+    },
+    "sections": {
+      "core": "Core Metrics Today",
+      "optional": "Optional / Bonus Metrics",
+      "formula": "Auto-Calculated Formulas"
+    },
+    "widgets": {
+      "setTarget": "Target ({{value}})",
+      "todayEntry": "Today's Entry",
+      "subLimitsToday": "Sub-limits logged today",
+      "windowUsed": "Window usage: {{used}} of {{max}}",
+      "windowQuota": "Total window quota status",
+      "markCleanDay": "Clean Day (0 prohibited items)",
+      "cleanDayConfirmed": "Clean Day Logged",
+      "customOutOfListPlaceholder": "+ Add out-of-list item...",
+      "checkAll": "Complete All",
+      "uncheckAll": "Clear All",
+      "yesDone": "Done",
+      "noSkipped": "Not Done",
+      "windowProgress": "Window progress",
+      "autoFormula": "Live formula result",
+      "note": "Note",
+      "notePlaceholder": "Add an optional note about today...",
+      "clearEntry": "Clear today's entry"
+    }
   },
   "goals": {
     "title": "Goals & Metrics",
