@@ -3,7 +3,7 @@
     "name": "Target",
     "englishName": "Target",
     "tagline": "Personal KPI & Goal Gap Engine",
-    "phaseBadge": "Phase 4: Auto Daily Log Form Ready"
+    "phaseBadge": "Phase 5: Analytics & Gap Dashboard"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -57,7 +57,59 @@
     },
     "statusDone": "Completed",
     "statusNext": "Up Next",
-    "statusPlanned": "Planned"
+    "statusPlanned": "Planned",
+    "emptyTitle": "Your Personal Analytics Dashboard is Ready",
+    "emptyDesc": "Generate 14 days of realistic sample logs to immediately explore sleep deficits, quota tracking, charts, and heatmaps—or build your own goal from scratch.",
+    "loadDemoButton": "Load 14-Day Sample Data",
+    "filters": {
+      "allGoals": "All Goals Overview"
+    },
+    "ranges": {
+      "today": "Today",
+      "7d": "Last 7 Days",
+      "current_month": "Current Month",
+      "30d": "Last 30 Days",
+      "custom": "Custom",
+      "from": "From",
+      "to": "To"
+    },
+    "kpis": {
+      "vsPrevPeriod": "vs previous period",
+      "noPrevComparison": "Log previous period data to see trend comparison",
+      "streak": "Active Streak",
+      "days": "days",
+      "bestStreak": "Best 30-day streak: {{days}} days",
+      "greenMetrics": "Green Metrics",
+      "rangeWindow": "Selected Analysis Window",
+      "loggedDays30d": "{{days}} active logged days in last 30d",
+      "topGap": "Top Gap Bottleneck",
+      "noGapTitle": "On Track! No Critical Gaps",
+      "noGapDesc": "All core metrics in the selected window are achieved."
+    },
+    "gapPanel": {
+      "title": "Gap & Deviation Analysis Panel",
+      "subtitle": "Click any metric card to open its full drill-down history, deviation chart, and violation log.",
+      "empty": "No metrics available for analysis in this view.",
+      "outOfListHeading": "Out-of-list entries logged",
+      "timesMissed": "missed"
+    },
+    "charts": {
+      "achievement": "Achievement",
+      "trendTitle": "Compliance Trend Over Time",
+      "trendDesc": "Daily weighted score across the selected range (green line = 80% benchmark)",
+      "radarGoalsTitle": "Life Domains Radar Comparison",
+      "radarMetricsTitle": "Metric Balance Radar",
+      "radarDesc": "Visualizing strengths and gaps simultaneously",
+      "radarNeedMore": "At least 3 active metrics or goals are needed to render the radar chart.",
+      "gapBarTitle": "Standard Deviation Chart (Gap Bar)",
+      "gapBarDesc": "Bars below zero show deficit/gap from standard; bars above zero show target compliance.",
+      "noData": "No data available for this chart in the selected range.",
+      "heatmapTitle": "Consistency Heatmap (Last 8 Weeks)",
+      "heatmapDesc": "GitHub-style daily adherence map; click any square to jump to that day's log.",
+      "heatmapHint": "Click any day square to inspect or edit its log.",
+      "less": "Less",
+      "more": "More"
+    }
   },
   "dailyLog": {
     "title": "Smart Daily Log",
@@ -157,7 +209,22 @@
   "metricDetail": {
     "title": "Metric Drill-Down Analytics",
     "subtitle": "Full log history, deviation chart, and out-of-list breakdown",
-    "placeholderDesc": "This view will connect to interactive charts and gap breakdowns in Phase 5."
+    "notFound": "Metric or goal was not found.",
+    "bestDay": "Best Day",
+    "worstDay": "Weakest Day",
+    "chartTitle": "Daily Performance vs Standard",
+    "chartDesc": "Dashed line indicates the target standard benchmark.",
+    "outOfListTableTitle": "Out-of-List / Violation Log",
+    "outOfListTableDesc": "Click any date to open and edit that day's log.",
+    "compositeMissTitle": "Most Frequently Skipped Checklist Sub-items",
+    "historyTitle": "Complete Log History",
+    "historyDesc": "All recorded entries for this metric in the selected range",
+    "noHistory": "No entries logged for this metric in the selected range.",
+    "colDate": "Date",
+    "colItem": "Item",
+    "colValue": "Logged Value",
+    "colStatus": "Status",
+    "colNote": "Note"
   },
   "settings": {
     "title": "Settings & Infrastructure",
@@ -179,7 +246,8 @@
     "seedDesc": "Import the built-in 8-metric schema (sleep, workout, eating-out cap, dinner whitelist, walk, and weekday lunches) into local IndexedDB.",
     "seedLoadButton": "Load Healthy Lifestyle Seed",
     "seedLoadedMsg": "Healthy Lifestyle template imported with 8 metrics.",
-    "seedAlreadyExistsMsg": "Healthy Lifestyle template already exists in the database."
+    "seedAlreadyExistsMsg": "Healthy Lifestyle template already exists in the database.",
+    "demoLoadedMsg": "14 days of sample logs generated for Healthy Lifestyle. Check out the Dashboard!"
   },
   "common": {
     "add": "Add",
