@@ -3,7 +3,7 @@
     "name": "Target",
     "englishName": "Target",
     "tagline": "Personal KPI & Goal Gap Engine",
-    "phaseBadge": "Phase 2: Evaluation Engine Ready"
+    "phaseBadge": "Phase 3: Goal & Metric Builder Ready"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -33,8 +33,8 @@
   "dashboard": {
     "title": "Goal Tracking Dashboard",
     "subtitle": "Infrastructure, Jalali calendar, and pure evaluation engine status",
-    "infraReadyTitle": "Phase 2 Data Core, Jalali Calendar & Evaluation Engine Active",
-    "infraReadyDesc": "All 8 dynamic metric evaluators (including safe zero-eval formulas and sub-limits), Dexie repositories, and the Healthy Lifestyle seed loader are implemented and tested.",
+    "infraReadyTitle": "Dynamic Goal Manager & 8-Type Metric Builder Active",
+    "infraReadyDesc": "Create unlimited personal goals, import the Healthy Lifestyle template in one click, build all 8 metric rule types with live preview, and share schemas as JSON templates.",
     "cards": {
       "dbStatus": "Local Database",
       "dbReady": "Connected & Ready",
@@ -68,10 +68,53 @@
   },
   "goals": {
     "title": "Goals & Metrics",
-    "subtitle": "Create unlimited personal domains with numeric, list, checklist, and formula rules",
-    "placeholderTitle": "Ready for Phase 3 (Dynamic Goal & Metric Builder)",
-    "placeholderDesc": "Target is 100% schema-driven with zero hardcoded metrics. In Phase 3 you will build custom goals or import the Healthy Lifestyle starter template in one click.",
-    "supportedTypes": "8 Native Metric Patterns in Data Model"
+    "subtitle": "Create personal domains, configure 8-type dynamic rules, and share templates",
+    "notFound": "Goal not found.",
+    "backToGoals": "Back to Goals",
+    "metricsBadge": "{{total}} active metrics",
+    "metricsListTitle": "Metrics & Standards",
+    "emptyActiveTitle": "No goals yet",
+    "emptyActiveDesc": "Load the built-in Healthy Lifestyle template in one click or create your first custom goal from scratch.",
+    "emptyArchivedTitle": "No archived goals",
+    "emptyArchivedDesc": "Archived goals keep all their history intact and appear here.",
+    "emptyMetricsTitle": "No metrics defined yet",
+    "emptyMetricsDesc": "Use the Metric Builder Wizard to define numeric targets, quotas, whitelists, composite checklists, or formulas.",
+    "confirmDelete": "Delete goal \"{{title}}\" along with all its metrics and logs?",
+    "tabs": {
+      "active": "Active Goals",
+      "archived": "Archived"
+    },
+    "actions": {
+      "newGoal": "New Goal",
+      "loadSeed": "Healthy Lifestyle Seed",
+      "importJson": "Import JSON",
+      "exportJson": "Export Template JSON",
+      "manageMetrics": "Manage Metrics",
+      "archive": "Archive",
+      "restore": "Restore"
+    },
+    "form": {
+      "createTitle": "Create New Goal",
+      "editTitle": "Edit Goal",
+      "subtitle": "Customize title, description, theme color, and icon.",
+      "titleLabel": "Goal Title",
+      "titlePlaceholder": "e.g. Healthy Lifestyle, 2026 Savings, Language Mastery",
+      "titleRequired": "Goal title is required.",
+      "descLabel": "Short Description (optional)",
+      "descPlaceholder": "Brief note about this personal domain...",
+      "colorLabel": "Theme Color",
+      "iconLabel": "Icon",
+      "previewTitle": "Your Goal Title",
+      "previewDesc": "Live preview of your goal card"
+    },
+    "feedback": {
+      "created": "Goal created successfully.",
+      "updated": "Goal updated.",
+      "deleted": "Goal and related data deleted.",
+      "exported": "Goal template JSON exported successfully.",
+      "imported": "Goal template imported into database.",
+      "invalidTemplate": "Invalid GoalTemplate JSON file."
+    }
   },
   "metricDetail": {
     "title": "Metric Drill-Down Analytics",
@@ -99,5 +142,141 @@
     "seedLoadButton": "Load Healthy Lifestyle Seed",
     "seedLoadedMsg": "Healthy Lifestyle template imported with 8 metrics.",
     "seedAlreadyExistsMsg": "Healthy Lifestyle template already exists in the database."
+  },
+  "common": {
+    "add": "Add",
+    "save": "Save",
+    "saving": "Saving...",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "next": "Next",
+    "previous": "Previous",
+    "loading": "Loading...",
+    "moveUp": "Move up",
+    "moveDown": "Move down"
+  },
+  "metricBuilder": {
+    "createTitle": "New Metric Builder Wizard",
+    "editTitle": "Edit Metric",
+    "subtitle": "Configure metric pattern, target rule, and schedule with zero coding.",
+    "addMetricButton": "New Metric",
+    "bonusBadge": "Optional (Bonus)",
+    "weightShort": "Weight {{value}}",
+    "confirmDelete": "Delete metric \"{{title}}\" and all its logged entries?",
+    "steps": {
+      "basics": "Type & Basics",
+      "rule": "Rule & Standard",
+      "schedule": "Window & Weight"
+    },
+    "windows": {
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "monthly": "Monthly",
+      "custom_days": "Custom Days"
+    },
+    "types": {
+      "numeric_min": {
+        "label": "Numeric Minimum",
+        "hint": "Actual ≥ target (e.g. min 7.5h sleep)"
+      },
+      "numeric_max": {
+        "label": "Max Cap / Quota",
+        "hint": "Actual ≤ cap + sub-limits (e.g. eating out ≤ 2)"
+      },
+      "numeric_range": {
+        "label": "Numeric Range",
+        "hint": "Between min and max (e.g. 1800–2200 kcal)"
+      },
+      "whitelist": {
+        "label": "Allowed List",
+        "hint": "Pick approved items + track out-of-list entries"
+      },
+      "blacklist": {
+        "label": "Prohibited List",
+        "hint": "Avoid disallowed items + clean day streak"
+      },
+      "composite_checklist": {
+        "label": "Composite Checklist",
+        "hint": "Weighted sub-steps (warmup + workout + cooldown)"
+      },
+      "boolean": {
+        "label": "Yes / No",
+        "hint": "Simple completion (daily or N times per window)"
+      },
+      "formula": {
+        "label": "Formula / Computed",
+        "hint": "Safe math expression over sibling metrics"
+      }
+    },
+    "fields": {
+      "selectType": "Choose Metric Pattern",
+      "title": "Metric Title",
+      "key": "Unique Key (for formulas)",
+      "description": "Helper Description (optional)",
+      "minValue": "Minimum Target",
+      "maxValue": "Maximum Cap",
+      "rangeMin": "Lower Bound",
+      "rangeMax": "Upper Bound",
+      "unit": "Unit",
+      "step": "+/- Stepper Increment",
+      "defaultValue": "Default Form Value",
+      "subLimitsTitle": "Optional Sub-limits",
+      "subLimitsDesc": "e.g. fast food ≤ 1 within total eating out ≤ 2",
+      "addSubLimit": "Add Sub-limit",
+      "allowedItems": "Allowed Items (Whitelist)",
+      "disallowedItems": "Prohibited Items (Blacklist)",
+      "allowCustomEntry": "Allow custom out-of-list entry",
+      "allowCustomEntryDesc": "Let users type an item outside the list in the daily form",
+      "multiSelect": "Allow multiple selections",
+      "multiSelectDesc": "Select more than one option on the same day",
+      "compositeTitle": "Checklist Sub-items",
+      "compositeDesc": "Each sub-item contributes to daily completion according to its weight.",
+      "addSubItem": "Add Sub-item",
+      "targetShort": "Target",
+      "booleanDailyHint": "Logged each day with a single tap (Done / Not Done).",
+      "booleanWindowHint": "Set how many times this activity should be completed within the window.",
+      "targetCountPerWindow": "Target count per window",
+      "formulaExpression": "Safe Math Expression",
+      "formulaValid": "Formula syntax and variables are valid.",
+      "availableVars": "Available sibling variables (click to insert)",
+      "noAvailableVars": "Create at least one non-formula metric in this goal first so its key appears here.",
+      "formulaOperator": "Operator",
+      "targetThreshold": "Target Threshold",
+      "window": "Evaluation Window",
+      "customWindowDays": "Custom window length (days)",
+      "weekdays": "Active Weekdays (optional)",
+      "weekdaysHint": "Leave unselected for every day of the week.",
+      "everyDay": "Every day",
+      "weight": "Weight in Overall Goal Score",
+      "isOptional": "Optional / Bonus Metric",
+      "isOptionalDesc": "Skipping it will not reduce your overall goal score",
+      "active": "Active",
+      "activeDesc": "Include in daily log form and dashboard evaluations"
+    },
+    "placeholders": {
+      "title": "e.g. Minimum Daily Sleep",
+      "description": "Optional note about this standard...",
+      "unitSleep": "hours / liters / min",
+      "unitCount": "times / USD",
+      "unitCalorie": "kcal",
+      "subLimitLabel": "e.g. Fast food",
+      "whitelistItem": "Type an allowed option and press Enter...",
+      "blacklistItem": "Type a prohibited item and press Enter...",
+      "subItemLabel": "Sub-item {{index}} (e.g. Warmup 5 min)"
+    },
+    "preview": {
+      "title": "Live Daily Form Preview",
+      "subtitle": "Interactive preview of how this metric renders in the daily log.",
+      "untitled": "Untitled Metric",
+      "emptyList": "No items added yet.",
+      "emptyChecklist": "No sub-items added yet.",
+      "unnamedStep": "Unnamed step",
+      "customEntryPlaceholder": "+ Add out-of-list entry...",
+      "boolDone": "Completed",
+      "boolMarkDone": "Mark as Completed",
+      "sampleCalc": "Sample Calculation",
+      "onlyOnDays": "Only on"
+    }
   }
 }

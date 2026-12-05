@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   CheckCircle2,
@@ -7,8 +8,9 @@ import {
   Calendar,
   Layers,
   ShieldCheck,
+  FolderKanban,
 } from 'lucide-react';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, Badge } from '@/shared/ui';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, Badge, Button } from '@/shared/ui';
 import { useDatabaseHealth } from '@/core/storage/healthCheck';
 import { useSettingsStore } from '@/features/settings/useSettingsStore';
 import { detectPlatform } from '@/core/platform/platformBridge';
@@ -39,8 +41,8 @@ export function DashboardPage() {
   const roadmapItems = [
     { key: 'p1', status: 'done' as const },
     { key: 'p2', status: 'done' as const },
-    { key: 'p3', status: 'next' as const },
-    { key: 'p4', status: 'planned' as const },
+    { key: 'p3', status: 'done' as const },
+    { key: 'p4', status: 'next' as const },
     { key: 'p5', status: 'planned' as const },
     { key: 'p6', status: 'planned' as const },
   ];
@@ -58,9 +60,9 @@ export function DashboardPage() {
         </Badge>
       </div>
 
-      {/* Infrastructure Banner */}
+      {/* Phase 3 Banner */}
       <Card className="border-primary/30 bg-gradient-to-br from-primary/10 via-card to-card">
-        <CardContent className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
+        <CardContent className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
               <ShieldCheck className="h-5 w-5" />
@@ -72,6 +74,12 @@ export function DashboardPage() {
               </p>
             </div>
           </div>
+          <Button asChild className="shrink-0">
+            <Link to="/goals">
+              <FolderKanban className="h-4 w-4" />
+              <span>{t('nav.goals')}</span>
+            </Link>
+          </Button>
         </CardContent>
       </Card>
 
