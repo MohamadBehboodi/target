@@ -3,7 +3,7 @@
     "name": "Target",
     "englishName": "Target",
     "tagline": "Personal KPI & Goal Gap Engine",
-    "phaseBadge": "Phase 1: Infrastructure Ready"
+    "phaseBadge": "Phase 2: Evaluation Engine Ready"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -32,9 +32,9 @@
   },
   "dashboard": {
     "title": "Goal Tracking Dashboard",
-    "subtitle": "Phase 1 infrastructure overview and readiness for the evaluation engine",
-    "infraReadyTitle": "Target Core Infrastructure Initialized",
-    "infraReadyDesc": "Offline-first IndexedDB storage, logical RTL/LTR layout with local Vazirmatn font, Zustand state management, and adaptive mobile/desktop navigation are active.",
+    "subtitle": "Infrastructure, Jalali calendar, and pure evaluation engine status",
+    "infraReadyTitle": "Phase 2 Data Core, Jalali Calendar & Evaluation Engine Active",
+    "infraReadyDesc": "All 8 dynamic metric evaluators (including safe zero-eval formulas and sub-limits), Dexie repositories, and the Healthy Lifestyle seed loader are implemented and tested.",
     "cards": {
       "dbStatus": "Local Database",
       "dbReady": "Connected & Ready",
@@ -93,6 +93,11 @@
     "dbState": "Connection State",
     "platformWeb": "Web / PWA",
     "platformCapacitor": "Mobile (Capacitor)",
-    "platformTauri": "Desktop (Tauri)"
+    "platformTauri": "Desktop (Tauri)",
+    "seedTitle": "Healthy Lifestyle Starter Template",
+    "seedDesc": "Import the built-in 8-metric schema (sleep, workout, eating-out cap, dinner whitelist, walk, and weekday lunches) into local IndexedDB.",
+    "seedLoadButton": "Load Healthy Lifestyle Seed",
+    "seedLoadedMsg": "Healthy Lifestyle template imported with 8 metrics.",
+    "seedAlreadyExistsMsg": "Healthy Lifestyle template already exists in the database."
   }
 }
