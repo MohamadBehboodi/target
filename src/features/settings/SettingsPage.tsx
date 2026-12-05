@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   Languages,
@@ -9,10 +10,12 @@ import {
   RefreshCw,
   CheckCircle2,
   AlertCircle,
+  Sparkles,
 } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, Button, Badge } from '@/shared/ui';
 import { useSettingsStore } from './useSettingsStore';
 import { useDatabaseHealth } from '@/core/storage/healthCheck';
+import { loadHealthyLifestyleSeed } from '@/core/seeds';
 import { formatNumber } from '@/shared/utils/formatters';
 import type { AppLanguage, CalendarSystem, ThemeMode } from '@/core/types/models';
 
@@ -29,6 +32,26 @@ export function SettingsPage() {
     setPersianDigits,
   } = useSettingsStore();
   const { health, loading, refresh } = useDatabaseHealth();
+  const [seedBusy, setSeedBusy] = useState(false);
+  const [seedFeedback, setSeedFeedback] = useState<string | null>(null);
+
+  const handleLoadSeed = async () => {
+    setSeedBusy(true);
+    setSeedFeedback(null);
+    try {
+      const result = await loadHealthyLifestyleSeed({ skipIfTitleExists: true });
+      setSeedFeedback(
+        result.skippedExisting
+          ? t('settings.seedAlreadyExistsMsg')
+          : t('settings.seedLoadedMsg'),
+      );
+      await refresh();
+    } catch (err) {
+      setSeedFeedback(err instanceof Error ? err.message : 'Seed import failed');
+    } finally {
+      setSeedBusy(false);
+    }
+  };
 
   const languages: Array<{ value: AppLanguage; label: string }> = [
     { value: 'fa', label: t('language.fa') },
@@ -135,6 +158,26 @@ export function SettingsPage() {
               {persianDigits ? '۱۲۳' : '123'}
             </Button>
           </div>
+        </CardContent>
+      </Card>
+
+      {/* Starter Seed Template */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Sparkles className="h-4 w-4 text-primary" />
+            {t('settings.seedTitle')}
+          </CardTitle>
+          <CardDescription>{t('settings.seedDesc')}</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          <Button onClick={() => void handleLoadSeed()} disabled={seedBusy}>
+            <Sparkles className="h-4 w-4" />
+            <span>{t('settings.seedLoadButton')}</span>
+          </Button>
+          {seedFeedback && (
+            <p className="text-sm font-medium text-primary">{seedFeedback}</p>
+          )}
         </CardContent>
       </Card>
 

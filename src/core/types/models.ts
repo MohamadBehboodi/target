@@ -121,19 +121,37 @@ export interface DailyLogEntry {
   loggedAt: string;           // ISO-8601 timestamp
 }
 
+export interface SubItemMissStat {
+  id: string;
+  label: string;
+  missedCount: number;
+  totalLoggedDays: number;
+}
+
 export interface EvaluationResult {
   metricId: string;
+  metricKey?: string;
+  metricTitle?: string;
+  metricType?: MetricType;
+  weight?: number;
+  isBonus?: boolean;
+  isActiveOnDate?: boolean;
   windowStart: string;        // YYYY-MM-DD
   windowEnd: string;          // YYYY-MM-DD
   achievementPercent: number; // 0..100 (capped at 100 for scoring, rawPercent preserved)
   rawPercent: number;         // Can exceed 100 for overachievement tracking
+  numericValue?: number;      // Numeric representation exposed to formula metrics
   status: 'achieved' | 'warning' | 'missed' | 'pending';
   actualSummary: string;      // Human-readable actual e.g. "6.5 ساعت"
   targetSummary: string;      // Human-readable target e.g. "حداقل 7.5 ساعت"
   gapValue: number;           // Signed deviation (e.g. -1.0 hour deficit, or +1 remaining quota)
-  gapLabel: string;           // e.g. "1 ساعت کسری خواب" or "1 بار سهمیه باقی‌مانده"
+  totalDeficit?: number;      // Cumulative deficit across multi-day window (<= 0)
+  gapLabel: string;           // e.g. "1 ساعت کسری" or "1 بار سهمیه باقی‌مانده"
   outOfListItems?: Array<{ date: string; item: string }>;
-  subLimitStatuses?: Array<{ label: string; used: number; max: number; exceeded: boolean }>;
+  subLimitStatuses?: Array<{ id: string; label: string; used: number; max: number; exceeded: boolean }>;
+  compositeMisses?: SubItemMissStat[];
+  cleanStreakDays?: number;
+  violationCounts?: Record<string, number>;
 }
 
 export interface AppSettings {

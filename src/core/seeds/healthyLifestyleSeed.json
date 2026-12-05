@@ -1,0 +1,153 @@
+{
+  "goal": {
+    "title": "سبک زندگی سالم",
+    "description": "برنامه جامع مدیریت خواب، ورزش، تغذیه سالم و پیاده‌روی",
+    "icon": "HeartPulse",
+    "color": "#0D9488"
+  },
+  "metrics": [
+    {
+      "key": "daily_sleep",
+      "title": "حداقل خواب روزانه",
+      "type": "numeric_min",
+      "window": "daily",
+      "weight": 3,
+      "rule": {
+        "minValue": 7.5,
+        "unit": "ساعت",
+        "step": 0.5,
+        "defaultValue": 7.5
+      }
+    },
+    {
+      "key": "daily_workout",
+      "title": "ورزش روزانه (حداقل نیم ساعت)",
+      "type": "composite_checklist",
+      "window": "daily",
+      "weight": 3,
+      "rule": {
+        "subItems": [
+          {
+            "id": "warmup",
+            "label": "گرم کردن (۵ دقیقه)",
+            "targetValue": 5,
+            "unit": "دقیقه",
+            "weight": 1
+          },
+          {
+            "id": "main_set",
+            "label": "تمرین اصلی: شنا، درازونشست، پلانک (۲۰ دقیقه)",
+            "targetValue": 20,
+            "unit": "دقیقه",
+            "weight": 4
+          },
+          {
+            "id": "cooldown",
+            "label": "سرد کردن (۵ دقیقه)",
+            "targetValue": 5,
+            "unit": "دقیقه",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    {
+      "key": "eating_out_monthly",
+      "title": "غذای بیرون در ماه",
+      "type": "numeric_max",
+      "window": "monthly",
+      "weight": 2,
+      "rule": {
+        "maxValue": 2,
+        "unit": "بار",
+        "step": 1,
+        "subLimits": [
+          {
+            "id": "fast_food",
+            "label": "فست‌فود",
+            "maxAllowed": 1
+          }
+        ]
+      }
+    },
+    {
+      "key": "weekly_dinner_plan",
+      "title": "انطباق شام با برنامه سالم هفتگی",
+      "type": "whitelist",
+      "window": "daily",
+      "weight": 2,
+      "rule": {
+        "items": [
+          "سیب‌زمینی یا تخم‌مرغ آب‌پز",
+          "عدسی",
+          "پنیر و گردو (یا با خیار و گوجه)",
+          "فیله مرغ (با برنج یا نان کم)",
+          "کتلت یا کوکو سیب‌زمینی",
+          "تخم‌مرغ آب‌پز",
+          "غذای سالم دیگر با پخت ساده"
+        ],
+        "allowCustomEntry": true,
+        "multiSelect": false
+      }
+    },
+    {
+      "key": "fatigue_relief",
+      "title": "رفع خستگی سالم",
+      "type": "whitelist",
+      "window": "daily",
+      "weight": 1,
+      "isOptional": true,
+      "rule": {
+        "items": [
+          "قهوه بدون قند",
+          "کاپوچینو و کیک (در حد تعادل)"
+        ],
+        "allowCustomEntry": true
+      }
+    },
+    {
+      "key": "weekly_walk",
+      "title": "پیاده‌روی هفتگی (در صورت امکان)",
+      "type": "boolean",
+      "window": "weekly",
+      "weight": 1,
+      "isOptional": true,
+      "rule": {
+        "targetCountPerWindow": 1
+      }
+    },
+    {
+      "key": "thursday_lunch",
+      "title": "ناهار پنج‌شنبه‌ها",
+      "type": "whitelist",
+      "window": "weekly",
+      "activeWeekdays": [
+        4
+      ],
+      "weight": 1,
+      "rule": {
+        "items": [
+          "چلو جوجه کبابی"
+        ],
+        "allowCustomEntry": true
+      }
+    },
+    {
+      "key": "friday_lunch",
+      "title": "ناهار جمعه‌ها",
+      "type": "whitelist",
+      "window": "weekly",
+      "activeWeekdays": [
+        5
+      ],
+      "weight": 1,
+      "rule": {
+        "items": [
+          "چلوگوشت",
+          "همبرگر خانگی"
+        ],
+        "allowCustomEntry": true
+      }
+    }
+  ]
+}

@@ -12,6 +12,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, Badge } from
 import { useDatabaseHealth } from '@/core/storage/healthCheck';
 import { useSettingsStore } from '@/features/settings/useSettingsStore';
 import { detectPlatform } from '@/core/platform/platformBridge';
+import { formatDisplayDate, getTodayIso } from '@/core/calendar';
 import { formatNumber } from '@/shared/utils/formatters';
 
 export function DashboardPage() {
@@ -22,6 +23,12 @@ export function DashboardPage() {
   const persianDigits = useSettingsStore((s) => s.persianDigits);
   const platform = detectPlatform();
 
+  const todayIso = getTodayIso();
+  const todayFormatted = formatDisplayDate(todayIso, calendar, language, {
+    usePersianDigits: persianDigits,
+    includeWeekday: true,
+  });
+
   const platformLabel =
     platform === 'tauri'
       ? t('settings.platformTauri')
@@ -31,8 +38,8 @@ export function DashboardPage() {
 
   const roadmapItems = [
     { key: 'p1', status: 'done' as const },
-    { key: 'p2', status: 'next' as const },
-    { key: 'p3', status: 'planned' as const },
+    { key: 'p2', status: 'done' as const },
+    { key: 'p3', status: 'next' as const },
     { key: 'p4', status: 'planned' as const },
     { key: 'p5', status: 'planned' as const },
     { key: 'p6', status: 'planned' as const },
@@ -41,9 +48,14 @@ export function DashboardPage() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="space-y-1">
-        <h1 className="text-2xl font-bold tracking-tight">{t('dashboard.title')}</h1>
-        <p className="text-sm text-muted-foreground">{t('dashboard.subtitle')}</p>
+      <div className="flex flex-wrap items-end justify-between gap-2">
+        <div className="space-y-1">
+          <h1 className="text-2xl font-bold tracking-tight">{t('dashboard.title')}</h1>
+          <p className="text-sm text-muted-foreground">{t('dashboard.subtitle')}</p>
+        </div>
+        <Badge variant="outline" className="px-3 py-1 text-xs">
+          {todayFormatted}
+        </Badge>
       </div>
 
       {/* Infrastructure Banner */}
@@ -63,7 +75,7 @@ export function DashboardPage() {
         </CardContent>
       </Card>
 
-      {/* KPI Status Grid (Responsive 2-3 columns on desktop) */}
+      {/* KPI Status Grid */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -116,7 +128,7 @@ export function DashboardPage() {
             <p className="text-base font-bold">
               {calendar === 'jalali' ? t('calendar.jalali') : t('calendar.gregorian')}
             </p>
-            <p className="mt-1.5 text-xs text-muted-foreground">ISO Key: YYYY-MM-DD</p>
+            <p className="mt-1.5 text-xs text-muted-foreground tabular-nums">{todayFormatted}</p>
           </CardContent>
         </Card>
 
@@ -129,7 +141,9 @@ export function DashboardPage() {
             <p className="text-base font-bold">{platformLabel}</p>
             <p className="mt-1.5 text-xs text-muted-foreground tabular-nums">
               {t('dashboard.cards.goalsCount')}:{' '}
-              {formatNumber(health.counts.goals, { usePersianDigits: persianDigits })}
+              {formatNumber(health.counts.goals, { usePersianDigits: persianDigits })} |{' '}
+              {t('dashboard.cards.metricsCount')}:{' '}
+              {formatNumber(health.counts.metrics, { usePersianDigits: persianDigits })}
             </p>
           </CardContent>
         </Card>
