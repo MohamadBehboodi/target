@@ -15,7 +15,7 @@ import {
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, Button, Badge } from '@/shared/ui';
 import { useSettingsStore } from './useSettingsStore';
 import { useDatabaseHealth } from '@/core/storage/healthCheck';
-import { loadHealthyLifestyleSeed } from '@/core/seeds';
+import { loadHealthyLifestyleSeed, seedHealthyLifestyleDemoLogs } from '@/core/seeds';
 import { formatNumber } from '@/shared/utils/formatters';
 import type { AppLanguage, CalendarSystem, ThemeMode } from '@/core/types/models';
 
@@ -48,6 +48,20 @@ export function SettingsPage() {
       await refresh();
     } catch (err) {
       setSeedFeedback(err instanceof Error ? err.message : 'Seed import failed');
+    } finally {
+      setSeedBusy(false);
+    }
+  };
+
+  const handleLoadDemoData = async () => {
+    setSeedBusy(true);
+    setSeedFeedback(null);
+    try {
+      await seedHealthyLifestyleDemoLogs({ days: 14 });
+      setSeedFeedback(t('settings.demoLoadedMsg'));
+      await refresh();
+    } catch (err) {
+      setSeedFeedback(err instanceof Error ? err.message : 'Demo seed failed');
     } finally {
       setSeedBusy(false);
     }
@@ -171,10 +185,16 @@ export function SettingsPage() {
           <CardDescription>{t('settings.seedDesc')}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
-          <Button onClick={() => void handleLoadSeed()} disabled={seedBusy}>
-            <Sparkles className="h-4 w-4" />
-            <span>{t('settings.seedLoadButton')}</span>
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button onClick={() => void handleLoadSeed()} disabled={seedBusy}>
+              <Sparkles className="h-4 w-4" />
+              <span>{t('settings.seedLoadButton')}</span>
+            </Button>
+            <Button variant="outline" onClick={() => void handleLoadDemoData()} disabled={seedBusy}>
+              <Sparkles className="h-4 w-4" />
+              <span>{t('dashboard.loadDemoButton')}</span>
+            </Button>
+          </div>
           {seedFeedback && (
             <p className="text-sm font-medium text-primary">{seedFeedback}</p>
           )}
