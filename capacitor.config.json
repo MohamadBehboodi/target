@@ -1,0 +1,19 @@
+{
+  "appId": "app.target.kpi",
+  "appName": "Target",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https",
+    "iosScheme": "https"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_icon_config_sample",
+      "iconColor": "#0D9488"
+    },
+    "SplashScreen": {
+      "launchAutoHide": true,
+      "backgroundColor": "#020617"
+    }
+  }
+}
