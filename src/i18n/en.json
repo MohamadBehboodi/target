@@ -3,7 +3,7 @@
     "name": "Target",
     "englishName": "Target",
     "tagline": "Personal KPI & Goal Gap Engine",
-    "phaseBadge": "Phase 5: Analytics & Gap Dashboard"
+    "phaseBadge": "v1.0 — Ready for All 5 Platforms"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -247,7 +247,46 @@
     "seedLoadButton": "Load Healthy Lifestyle Seed",
     "seedLoadedMsg": "Healthy Lifestyle template imported with 8 metrics.",
     "seedAlreadyExistsMsg": "Healthy Lifestyle template already exists in the database.",
-    "demoLoadedMsg": "14 days of sample logs generated for Healthy Lifestyle. Check out the Dashboard!"
+    "demoLoadedMsg": "14 days of sample logs generated for Healthy Lifestyle. Check out the Dashboard!",
+    "reminder": {
+      "title": "Daily Log Reminders",
+      "desc": "Schedule a daily reminder notification (works on Web/PWA, Android, iOS, and Desktop)",
+      "enableLabel": "Enable Daily Reminder",
+      "enableDesc": "Trigger a reminder every day at your chosen time",
+      "timeLabel": "Reminder Time",
+      "testButton": "Send Test Notification",
+      "notifTitle": "Target Daily Reminder",
+      "notifBody": "Time to log today's progress! It takes less than 45 seconds.",
+      "scheduledMsg": "Daily reminder scheduled for {{time}}.",
+      "disabledMsg": "Daily reminder disabled.",
+      "testSent": "Test notification sent successfully.",
+      "permissionDenied": "Notification permission is blocked. Please allow notifications in your browser or OS settings."
+    },
+    "backup": {
+      "title": "Backup, Restore & Excel CSV Export",
+      "desc": "Transfer your entire offline database via JSON or export daily logs as UTF-8 BOM CSV for Excel",
+      "exportJsonButton": "Export Full Backup (JSON)",
+      "exportCsvButton": "Export CSV for Excel",
+      "restoreTitle": "Restore from JSON Backup",
+      "restoreDesc": "Choose whether to replace all existing local data or merge records from the backup file.",
+      "modeReplace": "Replace All",
+      "modeMerge": "Merge with Existing",
+      "importJsonButton": "Choose JSON Backup File",
+      "confirmReplace": "Replace mode will clear all current data on this device and restore from the backup file. Continue?",
+      "invalidFile": "The selected file is not a valid Target backup JSON.",
+      "exportJsonSuccess": "Backup exported successfully ({{goals}} goals, {{logs}} logs).",
+      "importSuccess": "Restore completed: {{goals}} goals, {{metrics}} metrics, and {{logs}} logs.",
+      "exportCsvSuccess": "Excel-ready UTF-8 BOM CSV exported ({{rows}} rows)."
+    },
+    "pwa": {
+      "title": "App Installation (PWA) & Runtime",
+      "desc": "Install directly on mobile and desktop with full offline support — no App Store required",
+      "installedBadge": "Installed (Standalone)",
+      "installButton": "Install Target App",
+      "iosTitle": "Install on iPhone (iOS) without App Store",
+      "iosSafariHint": "Tap the Share button at the bottom of Safari and choose \"Add to Home Screen\" to install Target as a full-screen offline app.",
+      "generalHint": "On Android/Desktop (Chrome or Edge) click Install in the address bar; on iPhone open in Safari → Share → Add to Home Screen."
+    }
   },
   "common": {
     "add": "Add",
